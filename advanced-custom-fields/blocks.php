@@ -465,7 +465,7 @@ if( function_exists('acf_add_local_field_group') ):
                 'maxlength' => '',
                 'rows' => '',
                 'placeholder' => '',
-                'new_lines' => '',
+                'new_lines' => 'wpautop',
             ),
             array(
                 'key' => 'field_63ed155686d1e',

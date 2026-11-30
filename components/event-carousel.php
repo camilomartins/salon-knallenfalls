@@ -44,8 +44,8 @@ while ($loop->have_posts()):$loop->the_post(); ?>
               
                   <p class=" text-lg font-light leading-snug"> 
                       <?php 
-                          $description = get_field('event-description'); 
-                          echo substr($description, 0 , 230)." ...";
+                          $description = wp_strip_all_tags( get_field('event-description', false, false) );
+                          echo esc_html( mb_strimwidth( $description, 0, 230, ' …' ) );
                       ?>
                   </p>
                   <br>

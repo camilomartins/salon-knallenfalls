@@ -44,13 +44,20 @@
 				 		<h2 class="font-serif bold text-primary entry-title text-xl md:text-2xl font-extrabold leading-snug  mb-4">
                     		<?php the_title(); ?>
                   		</h2>
-						<p class="text-primary">
-							<?php 
-								$venue = get_field('event-location');
-								if( $venue ): ?>
-									<?php echo esc_html( $venue->post_title ); ?>
-							<?php endif; ?>								
+						<?php
+							$venue = get_field('event-location');
+							$event_time = get_field('event-time');
+						?>
+						<?php if ( $event_time ) : ?>
+							<p class="text-primary text-base md:text-lg font-bold">
+								<?php echo esc_html( $event_time ); ?> Uhr
 							</p>
+						<?php endif; ?>
+						<?php if ( $venue ) : ?>
+							<p class="text-primary">
+								<?php echo esc_html( $venue->post_title ); ?>
+							</p>
+						<?php endif; ?>
 						<style>
 						.ticket-btn, .ticket-btn-sold {
 							position: relative;
@@ -66,11 +73,15 @@
 						.ticket-btn-sold {
 							background: radial-gradient(circle at 0% 50%, var(--ticket-bg, black) 8px, transparent 8.5px) left center / 12px 100% no-repeat,
 							            radial-gradient(circle at 100% 50%, var(--ticket-bg, black) 8px, transparent 8.5px) right center / 12px 100% no-repeat,
-							            linear-gradient(#d1d5db, #d1d5db);
+							            linear-gradient(#dc2626, #dc2626);
+							color: white;
+						}
+						.event-description p:not(:last-child) {
+							margin-bottom: 1em;
 						}
 						</style>
 						<?php if (get_field('event-sold-out')) : ?>
-						<button class="ticket-btn-sold w-full mt-10 mb-4 py-3 font-serif font-bold text-gray-500 cursor-not-allowed" disabled>
+						<button class="ticket-btn-sold w-full mt-10 mb-4 py-3 font-serif font-bold cursor-not-allowed" disabled>
 							Ausverkauft
 						</button>
 						<?php else : ?>
@@ -82,11 +93,9 @@
 						<?php endif; ?> 		
 						<!-- <button class="mb-10 w-full btn-black btn "><span class="dashicons dashicons-calendar"></span>  Kalendereintrag</a></button> 			 -->
                   
-						<p class="text-base md:text-lg font-normal leading-snug"> 
-							<?php 
-								the_field('event-description');								
-							?>
-						</p>																				
+						<div class="event-description text-base md:text-lg font-normal leading-snug">
+							<?php the_field('event-description'); ?>
+						</div>																				
 					</div> 
                   </div>
             </div>

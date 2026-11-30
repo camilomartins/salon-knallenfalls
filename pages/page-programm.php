@@ -22,7 +22,7 @@ get_header(); ?>
   <?php }
 
   /**
-   * Veranstaltungen im Salon Knallenfalls — with Year & Spielstätte filters
+   * Veranstaltungen im Salon Knallenfalls — grouped by month
    */
   ?>
 
@@ -46,57 +46,11 @@ $month_names = [
     '07' => 'Juli',   '08' => 'August',  '09' => 'September',
     '10' => 'Oktober','11' => 'November','12' => 'Dezember',
 ];
-
-// Collect unique years, months and locations for filter options
-$years = [];
-$months = [];
-$locations = [];
-if ($loop->have_posts()) {
-    foreach ($loop->posts as $p) {
-        $raw_date = get_post_meta($p->ID, 'event-date', true); // raw Ymd format
-        if ($raw_date) {
-            $year = substr($raw_date, 0, 4);
-            $month = substr($raw_date, 4, 2);
-            $years[$year] = $year;
-            $months[$month] = $month_names[$month];
-        }
-        $venue = get_field('event-location', $p->ID);
-        if ($venue && isset($venue->post_title)) {
-            $locations[$venue->ID] = $venue->post_title;
-        }
-    }
-    krsort($years);
-    ksort($months);
-    asort($locations);
-}
 ?>
 
 <div id="veranstaltungen" class="mt-12 md:mt-24 mx-auto container max-w-screen-lg">
 
     <?php if ($loop->have_posts()) : ?>
-    <!-- Filters -->
-    <div class="grid grid-cols-2 md:flex md:flex-wrap gap-2 md:gap-4 mb-6 md:mb-8">
-        <select id="filter-year" class="bg-transparent text-white text-sm md:text-base font-serif px-2 py-1 md:px-4 md:py-2 flex-1 md:flex-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-black">
-            <option value="">Jahre</option>
-            <?php foreach ($years as $y) : ?>
-                <option value="<?php echo esc_attr($y); ?>"><?php echo esc_html($y); ?></option>
-            <?php endforeach; ?>
-        </select>
-        <select id="filter-month" class="bg-transparent text-white text-sm md:text-base font-serif px-2 py-1 md:px-4 md:py-2 flex-1 md:flex-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-black">
-            <option value="">Monate</option>
-            <?php foreach ($months as $mKey => $mName) : ?>
-                <option value="<?php echo esc_attr($mKey); ?>"><?php echo esc_html($mName); ?></option>
-            <?php endforeach; ?>
-        </select>
-        <?php if (!empty($locations)) : ?>
-        <select id="filter-location" class="bg-transparent text-white text-sm md:text-base font-serif px-2 py-1 md:px-4 md:py-2 flex-1 md:flex-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-black">
-            <option value="">Spielstätten</option>
-            <?php foreach ($locations as $loc) : ?>
-                <option value="<?php echo esc_attr($loc); ?>"><?php echo esc_html($loc); ?></option>
-            <?php endforeach; ?>
-        </select>
-        <?php endif; ?>
-    </div>
 
     <style>
         .program-ticket-btn, .program-ticket-sold {
@@ -116,24 +70,26 @@ if ($loop->have_posts()) {
             color: white !important;
         }
         .program-ticket-sold {
-            background: #d1d5db;
-            color: #555;
+            background: #dc2626;
+            color: white;
+        }
+        /* Titles: show completely on mobile, clamp to two lines from tablet upwards */
+        @media (min-width: 782px) {
+            .event-title-clamp {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
         }
         .event-title-clamp {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .event-desc-clamp {
-            display: -webkit-box;
-            -webkit-line-clamp: 1;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            overflow-wrap: break-word;
+            hyphens: auto;
         }
     </style>
 
     <?php
+    $current_month_key = '';
     while ($loop->have_posts()) : $loop->the_post();
         $raw_date = get_post_meta(get_the_ID(), 'event-date', true);
         $event_year = '';
@@ -148,15 +104,23 @@ if ($loop->have_posts()) {
         $venue = get_field('event-location');
         $venue_name = ($venue && isset($venue->post_title)) ? $venue->post_title : '';
         $is_sold_out = get_field('event-sold-out');
-        $description = get_field('event-description');
         $event_time = get_field('event-time');
+        $date_line = $formatted_date . ($event_time ? ' · ' . $event_time . ' Uhr' : '');
+
+        // Month heading whenever a new month starts
+        $month_key = $event_year . $event_month;
+        if ($month_key && $month_key !== $current_month_key) :
+            $heading_margin = $current_month_key === '' ? 'mt-0' : 'mt-12 md:mt-16';
+            $current_month_key = $month_key;
     ?>
-        <div class="event-card border-t border-gray-700 py-5 overflow-hidden"
-             data-year="<?php echo esc_attr($event_year); ?>"
-             data-month="<?php echo esc_attr($event_month); ?>"
-             data-location="<?php echo esc_attr($venue_name); ?>">
+        <h2 class="font-serif font-extrabold text-primary text-2xl md:text-4xl <?php echo $heading_margin; ?> mb-4 md:mb-6">
+            <?php echo esc_html(($month_names[$event_month] ?? '') . ' ' . $event_year); ?>
+        </h2>
+    <?php endif; ?>
+
+        <div class="event-card border-t border-gray-700 py-5 overflow-hidden">
             <a class="block md:flex md:items-center md:gap-6 hover:opacity-80 transition-opacity" href="<?php echo esc_url(get_permalink()); ?>">
-                
+
                 <!-- Top row: Image + Title -->
                 <div class="flex items-start gap-4 md:gap-6 md:flex-1 md:items-center min-w-0">
                     <!-- Image -->
@@ -170,18 +134,15 @@ if ($loop->have_posts()) {
                     </div>
 
                     <!-- Artist + Info -->
-                    <div class="flex-1 min-w-0 md:max-h-40 md:overflow-hidden">
+                    <div class="flex-1 min-w-0">
                         <h2 class="font-serif font-extrabold text-primary text-xl md:text-2xl leading-tight event-title-clamp">
                             <?php the_title(); ?>
                         </h2>
-                        <?php if ($description) : ?>
-                            <p class="hidden lg:block text-base text-gray-400 font-normal mt-0.5 event-desc-clamp"><?php echo esc_html(wp_trim_words($description, 12, '…')); ?></p>
-                        <?php endif; ?>
-                        <p class="md:hidden text-xs text-gray-400 font-normal mt-1">
-                            <?php echo esc_html($formatted_date); ?><?php if ($event_time) echo ' · ' . esc_html($event_time); ?>
+                        <p class="md:hidden text-base text-primary font-medium mt-2">
+                            <?php echo esc_html($date_line); ?>
                         </p>
                         <?php if ($venue_name) : ?>
-                            <p class="md:hidden text-xs text-gray-400 mt-0.5"><?php echo esc_html($venue_name); ?></p>
+                            <p class="md:hidden text-sm text-gray-300 mt-0.5"><?php echo esc_html($venue_name); ?></p>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -198,11 +159,11 @@ if ($loop->have_posts()) {
                 <!-- Ticket + Date (desktop, stacked on md, row on lg) -->
                 <div class="hidden md:flex flex-col lg:flex-row items-end lg:items-center flex-shrink-0 gap-2 lg:gap-6">
                     <div class="text-right md:order-2 lg:order-1">
-                        <p class="text-primary text-sm font-medium">
-                            <?php echo esc_html($formatted_date); ?><?php if ($event_time) echo ' · ' . esc_html($event_time); ?>
+                        <p class="text-primary text-lg font-medium">
+                            <?php echo esc_html($date_line); ?>
                         </p>
                         <?php if ($venue_name) : ?>
-                            <p class="text-xs text-gray-400 font-normal mt-0.5"><?php echo esc_html($venue_name); ?></p>
+                            <p class="text-base text-gray-300 font-normal mt-0.5"><?php echo esc_html($venue_name); ?></p>
                         <?php endif; ?>
                     </div>
                     <div class="md:order-1 lg:order-2">
@@ -224,51 +185,9 @@ if ($loop->have_posts()) {
     <!-- Last border -->
     <div class="border-t border-gray-700"></div>
 
-    <div id="no-results-message" class="hidden text-center py-8 text-gray-400 font-serif">
-        Keine Veranstaltungen gefunden.
-    </div>
-
-    <script>
-    (function() {
-        var yearSelect = document.getElementById('filter-year');
-        var monthSelect = document.getElementById('filter-month');
-        var locationSelect = document.getElementById('filter-location');
-        var cards = document.querySelectorAll('.event-card');
-        var noResults = document.getElementById('no-results-message');
-
-        function filterEvents() {
-            var selectedYear = yearSelect ? yearSelect.value : '';
-            var selectedMonth = monthSelect ? monthSelect.value : '';
-            var selectedLocation = locationSelect ? locationSelect.value : '';
-            var visibleCount = 0;
-
-            cards.forEach(function(card) {
-                var matchYear = !selectedYear || card.getAttribute('data-year') === selectedYear;
-                var matchMonth = !selectedMonth || card.getAttribute('data-month') === selectedMonth;
-                var matchLocation = !selectedLocation || card.getAttribute('data-location') === selectedLocation;
-
-                if (matchYear && matchMonth && matchLocation) {
-                    card.style.display = '';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            if (noResults) {
-                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-            }
-        }
-
-        if (yearSelect) yearSelect.addEventListener('change', filterEvents);
-        if (monthSelect) monthSelect.addEventListener('change', filterEvents);
-        if (locationSelect) locationSelect.addEventListener('change', filterEvents);
-    })();
-    </script>
-
     <?php else : ?>
         <p class="text-gray-400">Keine Veranstaltungen vorhanden.</p>
     <?php endif; ?>
 </div>
-                
+
 <?php get_footer(); ?>
