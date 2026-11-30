@@ -244,3 +244,7 @@ footer .dashicons{
     animation-play-state: paused;
   }
 }
+/* Kein grauer Tap-Highlight beim Gedrückthalten auf Mobilgeräten */
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
