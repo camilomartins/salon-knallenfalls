@@ -165,6 +165,7 @@ require_once dirname(__FILE__) . '/advanced-custom-fields/blocks.php'; # Custom 
 require_once dirname(__FILE__) . '/advanced-custom-fields/veranstaltungen.php'; # Veranstaltungen ACF und CPT
 require_once dirname(__FILE__) . '/advanced-custom-fields/venues.php'; # Spielstätten ACF und CPT
 require_once dirname(__FILE__) . '/advanced-custom-fields/pages.php'; # Seiten erstellen
+require_once dirname(__FILE__) . '/advanced-custom-fields/newsletter.php'; # Newsletter-Seite Texte
 /**
  * Update Post Title from an ACF field value on post save.
  *
@@ -460,8 +461,8 @@ function showEvents($post_type)
                         </span>                  
 						<p class=" text-base md:text-lg font-light leading-snug"> 
 							<?php 
-								$description = get_field('event-description'); 
-								echo substr($description, 0 , 230)." ...";
+								$description = wp_strip_all_tags( get_field('event-description', false, false) );
+								echo esc_html( mb_strimwidth( $description, 0, 230, ' …' ) );
 							?>
 						</p>
 						<br>
@@ -522,8 +523,6 @@ function showEvents($post_type)
 					 <div>
 								  <h2 class="font-serif bold text-primary entry-title text-xl md:text-2xl font-extrabold leading-tight  mb-4">
 						   <?php 
-						 the_date();
-						 echo("<br>");
 						 the_title(); 
 						 echo("<br>");                          
 					   ?>
@@ -627,8 +626,8 @@ function showCarousel($post_type)
 						</p> -->
 						<p class="md:block hidden text-lg font-normal leading-snug"> 
 							<?php 
-								$description = get_field('event-description'); 
-								echo substr($description, 0 , 230)." ...";
+								$description = wp_strip_all_tags( get_field('event-description', false, false) );
+								echo esc_html( mb_strimwidth( $description, 0, 230, ' …' ) );
 							?>
 						</p>						
 					</div> 

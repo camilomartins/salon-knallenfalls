@@ -45,8 +45,6 @@ $loop = new WP_Query($args);
                      <div>
                                   <h2 class="font-serif bold text-primary entry-title text-xl md:text-2xl font-extrabold leading-tight  mb-4">
                            <?php 
-                        the_date();
-                        echo("<br>");
                         the_title(); 
                         echo("<br>");                          
                        ?>

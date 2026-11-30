@@ -19,18 +19,22 @@ get_header(); ?>
         
     <?php } ?>
 
+<?php
+	$nl_headline  = get_field('newsletter_headline') ?: 'Newsletter abonnieren';
+	$nl_intro     = get_field('newsletter_intro') ?: 'Melde dich für unseren Newsletter an und verpasse keine Veranstaltungen!';
+	$nl_thank_you = get_field('newsletter_thank_you') ?: 'Vielen Dank für Ihre Anmeldung! Sie erhalten in Kürze eine Bestätigung per E-Mail.';
+?>
 <div class="mt-20 max-w-screen-lg mx-auto md:mb-64 mb-24">
 	<div class="flex font-serif font-bold justify-between">
-		<span class="mb-3 text-xl md:text-2xl">Newsletter abonnieren</span>		
+		<span class="mb-3 text-xl md:text-2xl"><?php echo esc_html($nl_headline); ?></span>		
 	</div>
 	<div id="page-thank-you-message" class="hidden">
-		Vielen Dank für Ihre Anmeldung!
-		Sie erhalten in Kürze eine Bestätigung per E-Mail.
+		<?php echo wp_kses_post($nl_thank_you); ?>
 	</div>
 
 	<form id="page-newsletter-form" class="space-y-4">
 		<p>
-			Melde dich für unseren Newsletter an und verpasse keine Veranstaltungen!
+			<?php echo wp_kses_post($nl_intro); ?>
 		</p>
 		<div class="grid grid-cols-[1fr_auto] w-full">
 			<div>
