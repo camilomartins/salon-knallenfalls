@@ -583,10 +583,10 @@ function showCarousel($post_type)
 
       $loop = new WP_Query($args);
 	  ?>
-	<div id="scrollingDiv" class="h-fit overflow-visible flex flex-nowrap hover:paused md:animate-infinite-scroll-desktop animate-infinite-scroll-mobile ">
+	<div id="scrollingDiv" class="h-fit overflow-visible flex flex-nowrap pr-[calc(50vw-8rem)] md:pr-[4vw]">
 	  <?php
       while ($loop->have_posts()):$loop->the_post(); ?>	  
-          <div id="post-<?php the_ID(); ?>" class="flex-shrink-0 md:first:ml-[4%] first:ml-[calc(50vw-8rem)] last:mr:mr-[30%] last:mr-[20%] mr-16 md:mr-32 md:snap-center ">                                  
+          <div id="post-<?php the_ID(); ?>" class="carousel-card flex-shrink-0 md:first:ml-[4vw] first:ml-[calc(50vw-8rem)] mr-16 md:mr-32 last:mr-0 md:last:mr-0 snap-center md:snap-start">                                  
 		  	<a class="flex flex-col md:flex-row md:bg-transparent md:transition-opacity hover:opacity-80" href="<?php echo esc_url(
                 	get_permalink()
                 ); ?>"> 				
@@ -639,23 +639,7 @@ function showCarousel($post_type)
       endwhile;
       wp_reset_postdata();
 	  ?>
-	  <script>
-		document.getElementById('scrollingDiv').addEventListener('touchstart', function() {
-			// Wenn das Ende des Scrollbereichs erreicht ist, zurück zum Anfang scrollen
-            if (scrollableDiv.scrollTop >= scrollableDiv.scrollHeight - scrollableDiv.clientHeight) {
-                scrollableDiv.scrollTop = 0; // Zurück zum Anfang
-            } else {
-                // Scrollen um 2px nach unten
-                scrollableDiv.scrollTop += 2;
-            }
-		// this.style.animation = 'none'; // Stop the animation
-		
-		// Re-enable the animation after 1 second
-		setTimeout(() => {
-			this.style.animation = ''; // Remove the inline style to re-enable CSS animation
-		}, 2000);
-		});
-	  </script>
+
 	  
 	  </div>
 	  

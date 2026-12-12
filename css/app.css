@@ -1745,39 +1745,6 @@ video {
           animation: show-up-clock 350ms linear;
 }
 
-@-webkit-keyframes infinite-scroll {
-  0% {
-    transform: translateX(0);
-  }
-
-  50% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(0);
-  }
-}
-
-@keyframes infinite-scroll {
-  0% {
-    transform: translateX(0);
-  }
-
-  50% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(0);
-  }
-}
-
-.animate-infinite-scroll-mobile {
-  -webkit-animation: infinite-scroll 400s ease-in 2s infinite;
-          animation: infinite-scroll 400s ease-in 2s infinite;
-}
-
 @-webkit-keyframes spin {
   to {
     transform: rotate(360deg);
@@ -1831,6 +1798,19 @@ video {
 
 .resize {
   resize: both;
+}
+
+.snap-x {
+  -ms-scroll-snap-type: x var(--tw-scroll-snap-strictness);
+      scroll-snap-type: x var(--tw-scroll-snap-strictness);
+}
+
+.snap-mandatory {
+  --tw-scroll-snap-strictness: mandatory;
+}
+
+.snap-center {
+  scroll-snap-align: center;
 }
 
 .list-decimal {
@@ -1955,10 +1935,6 @@ video {
 
 .overflow-x-scroll {
   overflow-x: scroll;
-}
-
-.scroll-smooth {
-  scroll-behavior: smooth;
 }
 
 .truncate {
@@ -2525,6 +2501,10 @@ video {
 
 .pr-\[24px\] {
   padding-right: 24px;
+}
+
+.pr-\[calc\(50vw-8rem\)\] {
+  padding-right: calc(50vw - 8rem);
 }
 
 .pt-0 {
@@ -3609,8 +3589,8 @@ a, button {
   margin-right: 0px;
 }
 
-.last\:mr-\[20\%\]:last-child {
-  margin-right: 20%;
+.last\:mr-0:last-child {
+  margin-right: 0px;
 }
 
 .checked\:border-blue-600:checked {
@@ -3808,11 +3788,6 @@ a, button {
 .hover\:outline-none:hover {
   outline: 2px solid transparent;
   outline-offset: 2px;
-}
-
-.hover\:paused:hover {
-  -webkit-animation-play-state: paused;
-          animation-play-state: paused;
 }
 
 .focus\:rounded-\[50\%\]:focus {
@@ -4719,41 +4694,12 @@ a, button {
     flex: 1 1 0%;
   }
 
-  @-webkit-keyframes infinite-scroll {
-    0% {
-      transform: translateX(0);
-    }
-
-    50% {
-      transform: translateX(-100%);
-    }
-
-    100% {
-      transform: translateX(0);
-    }
+  .md\:snap-start {
+    scroll-snap-align: start;
   }
 
-  @keyframes infinite-scroll {
-    0% {
-      transform: translateX(0);
-    }
-
-    50% {
-      transform: translateX(-100%);
-    }
-
-    100% {
-      transform: translateX(0);
-    }
-  }
-
-  .md\:animate-infinite-scroll-desktop {
-    -webkit-animation: infinite-scroll 400s linear infinite;
-            animation: infinite-scroll 400s linear infinite;
-  }
-
-  .md\:snap-center {
-    scroll-snap-align: center;
+  .md\:scroll-pl-\[4vw\] {
+    scroll-padding-left: 4vw;
   }
 
   .md\:grid-cols-3 {
@@ -4833,6 +4779,10 @@ a, button {
     padding-right: 20%;
   }
 
+  .md\:pr-\[4vw\] {
+    padding-right: 4vw;
+  }
+
   .md\:pt-0 {
     padding-top: 0px;
   }
@@ -4875,8 +4825,12 @@ a, button {
     transition-duration: 150ms;
   }
 
-  .md\:first\:ml-\[4\%\]:first-child {
-    margin-left: 4%;
+  .md\:first\:ml-\[4vw\]:first-child {
+    margin-left: 4vw;
+  }
+
+  .md\:last\:mr-0:last-child {
+    margin-right: 0px;
   }
 }
 
