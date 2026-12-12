@@ -3558,6 +3558,17 @@ a, button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Mobil: Footer klebt am unteren Bildschirmrand, wenn die Seite kürzer als der Bildschirm ist.
+   #page ist eine Flex-Spalte, #content wächst (flex-grow) und schiebt den Footer nach unten.
+   2rem = Abstand oben am body (pt-8). */
+
+@media (max-width: 781px) {
+  #page {
+    min-height: calc(100vh - 2rem);
+    min-height: calc(100svh - 2rem);
+  }
+}
+
 .selection\:bg-transparent *::-moz-selection {
   background-color: transparent;
 }

@@ -14,58 +14,29 @@
       ?>      
 </div>
 <script>
-    const carousel = document.getElementById('carousel');
+  // Karussell beim Laden immer am Anfang starten: das erste Event steht auf dem
+  // Smartphone dann mittig (erstes Element hat margin-left: 50vw - halbe Kartenbreite).
+  // Setzt auch zurück, wenn der Browser die Seite aus dem Verlauf wiederherstellt
+  // (Zurück-Button / bfcache) und dabei Scrollposition oder Animation mitbringt.
+  (function () {
+    var carousel = document.getElementById('carousel');
+    var track = document.getElementById('scrollingDiv');
+    if (!carousel || !track) return;
 
-    console.log(carousel);
-    // Variablen für das Scrollen
-    let scrollPosition = 0;
-    const scrollSpeed = 2;  // Geschwindigkeit der Animation (px pro Frame)
-    const maxScroll = scrollingDiv.scrollWidth;  // Die Breite des gesamten Inhalts
-    const containerWidth = scrollingDiv.offsetWidth;  // Die Breite des Containers
-
-    // Die Animation ID für requestAnimationFrame speichern
-    let scrollFrame;
-
-    // Funktion zum Steuern der Animation
-    function animateScroll() {
-      // Die Scroll-Position wird um die Geschwindigkeit erhöht
-      scrollPosition += scrollSpeed;
-
-      // Wenn das Ende erreicht ist, zurück zum Anfang
-      if (scrollPosition >= maxScroll) {
-        scrollPosition = 0;
-      }
-
-      // Setzt die horizontale Scroll-Position des Divs
-      scrollingDiv.scrollLeft = scrollPosition;
-
-      // Nächsten Frame anfordern
-      scrollFrame = requestAnimationFrame(animateScroll);
+    function centerCarousel() {
+      carousel.scrollLeft = 0;
+      track.style.animation = 'none';
+      void track.offsetWidth; // Reflow erzwingen, damit die Animation neu startet
+      track.style.animation = '';
     }
-    console.log(scrollPosition);
-    console.log(containerWidth);
 
-    // Startet die Animation
-    animateScroll();
-
-    // Pause beim Hover oder Touch
-    scrollingDiv.addEventListener('mouseenter', () => {
-      cancelAnimationFrame(scrollFrame);  // Animation stoppen
+    centerCarousel();
+    window.addEventListener('load', centerCarousel);
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) centerCarousel();
     });
-
-    scrollingDiv.addEventListener('mouseleave', () => {
-      animateScroll();  // Animation wieder starten
-    });
-
-    // Pausieren bei Touch-Interaktionen
-    scrollingDiv.addEventListener('touchstart', () => {
-      cancelAnimationFrame(scrollFrame);  // Animation stoppen
-    });
-
-    scrollingDiv.addEventListener('touchend', () => {
-      animateScroll();  // Animation wieder starten
-    });
-  </script>
+  })();
+</script>
 
 <?php get_footer(); ?>
 
